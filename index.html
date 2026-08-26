@@ -6,26 +6,56 @@
     <meta name="theme-color" content="#f3f0e8">
     <title>Samuel Marquez Castro</title>
   </head>
-  <body>
-    <a href="#main-content">Skip to main content</a>
+  <body class="site-shell">
+    <a class="skip-link" href="#main-content" data-i18n="accessibility.skip">Skip to main content</a>
 
-    <header>
-      <a href="/" aria-label="Samuel Marquez Castro, home">Samuel Marquez Castro</a>
-      <nav aria-label="Primary">
-        <ul>
-          <li><a href="/work/">Work</a></li>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/contact/">Contact</a></li>
-        </ul>
-      </nav>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/" aria-label="Samuel Marquez Castro, home" aria-current="page" data-i18n-aria-label="accessibility.home" translate="no">
+          Samuel Marquez Castro
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-menu"
+          aria-label="Open menu"
+          data-menu-toggle
+          data-i18n-open-label="accessibility.openMenu"
+          data-i18n-close-label="accessibility.closeMenu"
+          hidden
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+        <nav id="primary-menu" class="primary-nav" aria-label="Primary" data-menu-panel>
+          <ul>
+          <li><a href="/work/" data-i18n="nav.work">Work</a></li>
+          <li><a href="/about/" data-i18n="nav.about">About</a></li>
+          <li><a href="/contact/" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria-label="accessibility.language">
+          <button type="button" data-locale="en" aria-label="English" data-i18n-aria-label="language.english">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-locale="nl" aria-label="Nederlands" data-i18n-aria-label="language.dutch">NL</button>
+        </div>
+      </div>
     </header>
 
-    <main id="main-content">
-      <h1>Digital Experience <span class="editorial-accent">Designer</span> &amp; Developer</h1>
+    <main id="main-content" class="page-shell">
+      <h1>
+        <span data-i18n="home.hero.prefix">Digital Experience</span>
+        <span class="editorial-accent" data-i18n="home.hero.role">Designer</span>
+        <span data-i18n="home.hero.suffix">&amp; Developer</span>
+      </h1>
     </main>
 
-    <footer>
-      <p>&copy; 2026 Samuel Marquez Castro</p>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p data-i18n="footer.statement">Digital experiences shaped through design and code.</p>
+        <p data-i18n="footer.copyright" translate="no">&copy; 2026 Samuel Marquez Castro</p>
+      </div>
     </footer>
 
     <script type="module" src="/src/js/main.js"></script>

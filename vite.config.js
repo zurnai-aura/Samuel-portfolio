@@ -2,6 +2,10 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  test: {
+    include: ['tests/unit/**/*.test.js'],
+    passWithNoTests: true
+  },
   build: {
     rollupOptions: {
       input: {
