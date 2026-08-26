@@ -1,0 +1,9 @@
+.agents/
+.superpowers/
+skills-lock.json
+node_modules/
+dist/
+playwright-report/
+test-results/
+.DS_Store
+*.log
