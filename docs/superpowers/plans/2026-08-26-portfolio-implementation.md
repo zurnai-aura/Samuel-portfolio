@@ -380,7 +380,7 @@ Wait for explicit commit permission; do not push without separate permission.
 - Produces: `initNavigation(root = document)`.
 - Consumes: CSS design tokens from Task 2.
 
-- [ ] **Step 1: Extend navigation tests**
+- [x] **Step 1: Extend navigation tests**
 
 Add tests that the mobile menu opens with a button, moves focus into the menu, closes with Escape and restores focus. Test that the active page uses `aria-current="page"`.
 
@@ -397,13 +397,13 @@ test('mobile menu supports keyboard open and close', async ({ page }) => {
 });
 ```
 
-- [ ] **Step 2: Verify test failure**
+- [x] **Step 2: Verify test failure**
 
 Run: `npm run test:e2e -- navigation.spec.js`
 
 Expected: FAIL because the menu button and behavior do not exist.
 
-- [ ] **Step 3: Implement the navigation module**
+- [x] **Step 3: Implement the navigation module**
 
 Create `src/js/navigation.js`:
 
@@ -434,11 +434,11 @@ export function initNavigation(root = document) {
 
 Import and call `initNavigation()` from `main.js`.
 
-- [ ] **Step 4: Add responsive layout and shared chrome**
+- [x] **Step 4: Add responsive layout and shared chrome**
 
 Create reusable classes for `.site-shell`, `.page-grid`, `.reading-width`, `.section-space`, `.site-header`, `.site-footer`, `.project-grid`, `.skip-link` and visible focus states. Use semantic header, nav, main and footer markup in every HTML entry.
 
-- [ ] **Step 5: Verify shared navigation**
+- [x] **Step 5: Verify shared navigation**
 
 Run: `npm run test:e2e -- navigation.spec.js`
 
@@ -468,7 +468,7 @@ Wait for explicit permission before committing or pushing.
 - Produces translator methods: `getLocale()`, `setLocale(locale)`, `translate(key)`, `apply(root)`.
 - Fallback locale: `en`.
 
-- [ ] **Step 1: Write failing unit tests**
+- [x] **Step 1: Write failing unit tests**
 
 Create `tests/unit/i18n.test.js`:
 
@@ -496,13 +496,13 @@ describe('translator', () => {
 });
 ```
 
-- [ ] **Step 2: Verify failure**
+- [x] **Step 2: Verify failure**
 
 Run: `npm run test:unit -- i18n.test.js`
 
 Expected: FAIL because `createTranslator` does not exist.
 
-- [ ] **Step 3: Implement the translator**
+- [x] **Step 3: Implement the translator**
 
 Implement dot-path lookup, English fallback, guarded localStorage access, document `lang` updates and replacement of `[data-i18n]` text. Preserve the current pathname when switching language.
 
@@ -531,15 +531,15 @@ export function createTranslator({ locales, defaultLocale = 'en', storage = glob
 }
 ```
 
-- [ ] **Step 4: Add complete English and Dutch locale objects**
+- [x] **Step 4: Add complete English and Dutch locale objects**
 
 Define the same key shape in both locale files for navigation, Home, Work, About, Contact, project metadata, actions, accessibility labels and footer copy. Add a unit assertion that recursively compares both key sets.
 
-- [ ] **Step 5: Add browser-level locale tests**
+- [x] **Step 5: Add browser-level locale tests**
 
 Test that switching to Dutch changes `html[lang]`, updates `Work` to `Werk`, persists after reload and retains the current About pathname.
 
-- [ ] **Step 6: Verify localization**
+- [x] **Step 6: Verify localization**
 
 Run: `npm run test:unit -- i18n.test.js`
 
