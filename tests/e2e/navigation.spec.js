@@ -2,8 +2,9 @@ import { expect, test } from '@playwright/test';
 
 test('home page exposes the primary navigation', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('nav[aria-label="Primary"]')).toBeAttached();
-  await expect(page.locator('a[href="/work/"]')).toBeAttached();
+  const navigation = page.locator('nav[aria-label="Primary"]');
+  await expect(navigation).toBeAttached();
+  await expect(navigation.locator('a[href="/work/"]')).toBeAttached();
 });
 
 test('home link identifies the current page', async ({ page }) => {
@@ -22,7 +23,8 @@ test('mobile menu supports keyboard open and close', async ({ page }) => {
   await toggle.click();
 
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.getByRole('link', { name: 'Work' })).toBeFocused();
+  await expect(page.getByRole('navigation', { name: 'Primary' })
+    .getByRole('link', { name: 'Work', exact: true })).toBeFocused();
 
   await page.keyboard.press('Escape');
 

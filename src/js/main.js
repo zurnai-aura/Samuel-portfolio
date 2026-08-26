@@ -6,15 +6,30 @@ import '../css/reset.css';
 import '../css/base.css';
 import '../css/layout.css';
 import '../css/components.css';
+import { projects } from '../data/projects.js';
 import { en } from '../i18n/en.js';
 import { nl } from '../i18n/nl.js';
 import { createTranslator } from './i18n.js';
 import { initNavigation } from './navigation.js';
+import { getFeaturedProjects, getPublishedProjects, renderProjectCards } from './project-renderer.js';
 
 document.documentElement.classList.add('js');
 
 const translator = createTranslator({ locales: { en, nl } });
-translator.apply();
+
+function updatePage() {
+  translator.apply();
+
+  document.querySelectorAll('[data-project-list]').forEach((container) => {
+    const projectList = container.dataset.projectList === 'featured'
+      ? getFeaturedProjects(projects)
+      : getPublishedProjects(projects);
+
+    renderProjectCards({ container, projects: projectList, locale: translator.getLocale() });
+  });
+}
+
+updatePage();
 initNavigation();
 
 document.addEventListener('click', (event) => {
@@ -22,5 +37,5 @@ document.addEventListener('click', (event) => {
   if (!localeButton) return;
 
   translator.setLocale(localeButton.dataset.locale);
-  translator.apply();
+  updatePage();
 });

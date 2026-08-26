@@ -572,7 +572,7 @@ Wait for explicit permission before committing or pushing.
 - Produces: `getPublishedProjects(projects)`, `getFeaturedProjects(projects)` and `renderProjectCards({ container, projects, locale })`.
 - Project shape: `{ slug, year, disciplines, featured, published, order, href, media, copy }`.
 
-- [ ] **Step 1: Write failing project-order tests**
+- [x] **Step 1: Write failing project-order tests**
 
 ```js
 import { describe, expect, it } from 'vitest';
@@ -590,21 +590,21 @@ describe('featured projects', () => {
 });
 ```
 
-- [ ] **Step 2: Verify failure**
+- [x] **Step 2: Verify failure**
 
 Run: `npm run test:unit -- projects.test.js`
 
 Expected: FAIL because the project renderer does not exist.
 
-- [ ] **Step 3: Implement project data and selectors**
+- [x] **Step 3: Implement project data and selectors**
 
 Add the four known projects. Set Lumière and Burberry to `featured: true`; set YouTube to `published: false` until content quality is approved. Do not invent client outcomes or statistics.
 
-- [ ] **Step 4: Implement accessible project-card rendering**
+- [x] **Step 4: Implement accessible project-card rendering**
 
 Each card must use a real link, localized visible title and discipline, fixed media dimensions, meaningful alt text and a `data-project-card` hook. If media is missing, render an intentional branded neutral media state without a broken image icon.
 
-- [ ] **Step 5: Verify data and rendering**
+- [x] **Step 5: Verify data and rendering**
 
 Run: `npm run test:unit -- projects.test.js`
 

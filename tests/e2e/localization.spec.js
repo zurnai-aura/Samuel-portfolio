@@ -16,7 +16,8 @@ test('switching to Dutch updates the page and persists after reload', async ({ p
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
   await page.getByRole('button', { name: 'Open menu' }).click();
-  await expect(page.getByRole('link', { name: 'Werk' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Primary' })
+    .getByRole('link', { name: 'Werk', exact: true })).toBeVisible();
 });
 
 test('switching language preserves the current pathname', async ({ page }) => {

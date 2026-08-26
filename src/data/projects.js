@@ -1,0 +1,110 @@
+export const projects = [
+  {
+    slug: 'lumiere',
+    year: null,
+    disciplines: {
+      en: ['UX/UI Product Design', 'Research'],
+      nl: ['UX/UI-productdesign', 'Onderzoek']
+    },
+    featured: true,
+    published: true,
+    order: 1,
+    href: '/projects/lumiere/',
+    media: null,
+    copy: {
+      en: {
+        title: 'Lumière Cinema App',
+        summary: 'A cinema app concept developed from personas and user flows to a clickable high-fidelity prototype.',
+        alt: 'Visual placeholder for the Lumière cinema app project',
+        action: 'View case study'
+      },
+      nl: {
+        title: 'Lumière Cinema App',
+        summary: 'Een bioscoopappconcept uitgewerkt van persona’s en user flows tot een klikbaar high-fidelity prototype.',
+        alt: 'Visuele placeholder voor het Lumière-bioscoopappproject',
+        action: 'Bekijk case study'
+      }
+    }
+  },
+  {
+    slug: 'burberry-redesign',
+    year: null,
+    disciplines: {
+      en: ['Branding', 'Logo Design'],
+      nl: ['Branding', 'Logo-ontwerp']
+    },
+    featured: true,
+    published: true,
+    order: 2,
+    href: '/projects/burberry-redesign/',
+    media: null,
+    copy: {
+      en: {
+        title: 'Burberry Logo Redesign',
+        summary: 'An exploratory identity redesign shaped through research, sketching, logo development and colour definition.',
+        alt: 'Visual placeholder for the Burberry logo redesign project',
+        action: 'View case study'
+      },
+      nl: {
+        title: 'Burberry Logo Redesign',
+        summary: 'Een verkennend identity redesign opgebouwd uit research, schetsen, logo-ontwikkeling en kleurdefinitie.',
+        alt: 'Visuele placeholder voor het Burberry-logo-redesignproject',
+        action: 'Bekijk case study'
+      }
+    }
+  },
+  {
+    slug: 'token-platform',
+    year: null,
+    disciplines: {
+      en: ['Full-stack Development', 'PHP'],
+      nl: ['Full-stack development', 'PHP']
+    },
+    featured: false,
+    published: true,
+    order: 3,
+    href: '/projects/token-platform/',
+    media: null,
+    copy: {
+      en: {
+        title: 'Token Platform',
+        summary: 'A PHP platform with secure accounts, database-backed authentication and token transfers between users.',
+        alt: 'Visual placeholder for the PHP token platform project',
+        action: 'View case study'
+      },
+      nl: {
+        title: 'Token Platform',
+        summary: 'Een PHP-platform met beveiligde accounts, database-authenticatie en tokenoverdrachten tussen gebruikers.',
+        alt: 'Visuele placeholder voor het PHP-tokenplatformproject',
+        action: 'Bekijk case study'
+      }
+    }
+  },
+  {
+    slug: 'youtube-shorts',
+    year: null,
+    disciplines: {
+      en: ['Video Editing', 'Content Design'],
+      nl: ['Videomontage', 'Contentdesign']
+    },
+    featured: false,
+    published: false,
+    order: 4,
+    href: '/projects/youtube-shorts/',
+    media: null,
+    copy: {
+      en: {
+        title: 'YouTube Shorts',
+        summary: 'A selection of short-form edits focused on pacing, visual rhythm and audience attention.',
+        alt: 'Visual placeholder for the YouTube Shorts editing project',
+        action: 'View case study'
+      },
+      nl: {
+        title: 'YouTube Shorts',
+        summary: 'Een selectie short-form edits met focus op tempo, visueel ritme en publieksaandacht.',
+        alt: 'Visuele placeholder voor het YouTube Shorts-montageproject',
+        action: 'Bekijk case study'
+      }
+    }
+  }
+];
