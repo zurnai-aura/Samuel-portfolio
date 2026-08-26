@@ -14,27 +14,30 @@ Digital Experience Designer & Developer, met branding en UX/UI-productdesign als
 
 ## Kleurrollen
 
-| Rol | Voorlopige richting | Gebruik |
+| Rol | Token en kleurcode | Gebruik |
 | --- | --- | --- |
-| Basis | warm wit | Hoofdachtergrond en rustige contentsecties |
-| Tekst | bijna zwart | Hoofdtekst, navigatie en grafische structuur |
-| Accent | warm vermiljoen | Focus, interactieve states en enkele hero- of projectmomenten |
-| Neutraal | zachte warme grijzen | Borders, metadata en secundaire vlakken |
-| Contrast | bijna zwarte sectie | Gerichte cinematografische hoofdstukken en footer |
+| Basis | `--color-canvas: #f3f0e8` | Hoofdachtergrond en rustige contentsecties |
+| Oppervlak | `--color-surface: #e7e3da` | Secundaire vlakken en rustige media-achtergronden |
+| Tekst | `--color-ink: #11110f` | Hoofdtekst, navigatie en grafische structuur |
+| Secundaire tekst | `--color-muted: #68645d` | Metadata en ondersteunende tekst |
+| Accent | `--color-accent: #e44727` | Grote accenten, selectie en bijzondere hero- of projectmomenten |
+| Toegankelijk accent | `--color-accent-strong: #9f2918` | Kleine accenttekst en focusindicatoren |
+| Donker hoofdstuk | `--color-dark: #151412` | Cinematografische hoofdstukken en footer |
+| Tekst op donker | `--color-on-dark: #f7f3eb` | Tekst en controles op donkere vlakken |
 
-Exacte kleurcodes worden vóór implementatie op contrast, media en licht/donker gebruik getest en daarna hier vastgelegd.
+De goedgekeurde tekst-/oppervlakcombinaties zijn automatisch gecontroleerd op WCAG-contrast. `--color-accent` wordt niet gebruikt voor kleine tekst; daarvoor bestaat `--color-accent-strong`.
 
 ## Typografische rollen
 
-- Moderne, brede sans-serif voor navigatie, headings en bodytekst.
-- Editorial serif uitsluitend voor korte accenten, quotes en bijzondere woorden.
+- Geist Variable is de primaire sans-serif voor navigatie, headings en bodytekst.
+- Instrument Serif is het editorial accent voor korte accenten, quotes en bijzondere woorden.
 - Heroheadings blijven maximaal twee tot drie regels.
 - Bodytekst blijft compact, rustig en goed scanbaar.
 - Geen Inter.
 - Geen goedkope meta-labels zoals `SECTION 01` of `QUESTION 05`.
 - Geen overmatig gebruik van hoofdletters of letterspacing.
 
-De definitieve fontfamilies worden vóór implementatie gekozen via een vergelijking met echte portfolio-inhoud en daarna hier vastgelegd.
+Beide fonts worden via Fontsource in de Vite-build opgenomen en lokaal vanaf de uiteindelijke website geladen. De browser laadt geen externe Google Fonts-request.
 
 ## Layout
 

@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+
+  --color-canvas: #f3f0e8;
+  --color-surface: #e7e3da;
+  --color-ink: #11110f;
+  --color-muted: #68645d;
+  --color-accent: #e44727;
+  --color-accent-strong: #9f2918;
+  --color-dark: #151412;
+  --color-on-dark: #f7f3eb;
+
+  --font-sans: 'Geist Variable', Arial, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  --step--1: clamp(0.83rem, 0.8rem + 0.12vw, 0.94rem);
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.13rem);
+  --step-1: clamp(1.25rem, 1.12rem + 0.55vw, 1.65rem);
+  --step-2: clamp(1.75rem, 1.46rem + 1.2vw, 2.75rem);
+  --step-3: clamp(2.5rem, 1.85rem + 2.7vw, 4.75rem);
+  --step-4: clamp(2.75rem, 1.35rem + 5.5vw, 7.5rem);
+
+  --space-1: clamp(0.5rem, 0.45rem + 0.2vw, 0.75rem);
+  --space-2: clamp(0.75rem, 0.65rem + 0.4vw, 1rem);
+  --space-3: clamp(1rem, 0.85rem + 0.65vw, 1.5rem);
+  --space-4: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
+  --space-5: clamp(2.5rem, 1.9rem + 2.5vw, 4.5rem);
+  --space-section: clamp(7rem, 14vw, 13rem);
+
+  --page-gutter: clamp(1rem, 3vw, 3rem);
+  --content-max: 90rem;
+  --reading-max: 44rem;
+  --radius-media: 0.75rem;
+  --focus-ring: 0 0 0 3px var(--color-canvas), 0 0 0 5px var(--color-accent-strong);
+}

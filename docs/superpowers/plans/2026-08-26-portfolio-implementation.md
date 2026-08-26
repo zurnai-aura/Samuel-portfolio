@@ -268,13 +268,13 @@ Do not run `git add`, `git commit` or `git push` until Samuel gives explicit per
 - Produces CSS custom properties consumed by every component and page.
 - Produces font roles `--font-sans` and `--font-serif`.
 
-- [ ] **Step 1: Validate the proposed font combination with real copy**
+- [x] **Step 1: Validate the proposed font combination with real copy**
 
 Use Geist as the primary sans-serif and Instrument Serif as the editorial accent. Compare the English and Dutch hero, project title, body paragraph and metadata at mobile and desktop widths. Reject the pair only if Dutch diacritics, available weights or rendering quality fail.
 
 Explain to Samuel that Geist handles interface clarity and Instrument Serif is restricted to short editorial accents.
 
-- [ ] **Step 2: Add a failing token contract test**
+- [x] **Step 2: Add a failing token contract test**
 
 Create `tests/e2e/accessibility.spec.js`:
 
@@ -300,13 +300,13 @@ test('design tokens and document language are applied', async ({ page }) => {
 });
 ```
 
-- [ ] **Step 3: Run the test and confirm failure**
+- [x] **Step 3: Run the test and confirm failure**
 
 Run: `npm run test:e2e -- accessibility.spec.js`
 
 Expected: FAIL because the CSS custom properties are absent.
 
-- [ ] **Step 4: Implement tokens and base styles**
+- [x] **Step 4: Implement tokens and base styles**
 
 Create `src/css/tokens.css` with:
 
@@ -320,7 +320,7 @@ Create `src/css/tokens.css` with:
   --color-accent-strong: #9f2918;
   --color-dark: #151412;
   --color-on-dark: #f7f3eb;
-  --font-sans: 'Geist', Arial, sans-serif;
+  --font-sans: 'Geist Variable', Arial, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --space-section: clamp(7rem, 14vw, 13rem);
   --page-gutter: clamp(1rem, 3vw, 3rem);
@@ -331,11 +331,14 @@ Create `src/css/tokens.css` with:
 }
 ```
 
-Load self-hosted WOFF2 font files from `public/fonts/` with `font-display: swap`. Use the accent color decoratively and for large text only; use `--color-accent-strong` for small interactive text and focus indicators.
+Install `@fontsource-variable/geist` and `@fontsource/instrument-serif`. Vite copies their WOFF2 assets into the local production build with `font-display: swap`. Use the accent color decoratively and for large text only; use `--color-accent-strong` for small interactive text and focus indicators.
 
 Create a small reset in `reset.css` and mobile-first type rules in `base.css`. Import them from `src/js/main.js` in this order:
 
 ```js
+import '@fontsource-variable/geist/wght.css';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
 import '../css/tokens.css';
 import '../css/reset.css';
 import '../css/base.css';
@@ -343,11 +346,11 @@ import '../css/base.css';
 document.documentElement.classList.add('js');
 ```
 
-- [ ] **Step 5: Update the design reference**
+- [x] **Step 5: Update the design reference**
 
 Replace the provisional color and font language in `docs/design-direction.md` with the exact tokens above and the validated Geist/Instrument Serif roles.
 
-- [ ] **Step 6: Verify tokens and basic contrast**
+- [x] **Step 6: Verify tokens and basic contrast**
 
 Run: `npm run test:e2e -- accessibility.spec.js`
 
@@ -355,7 +358,7 @@ Expected: PASS.
 
 Use a WCAG contrast checker during implementation to verify normal body text, muted text, focus rings and dark-section text. Never use `--color-accent` for normal-size text if it fails 4.5:1.
 
-- [ ] **Step 7: Prepare the Git checkpoint**
+- [x] **Step 7: Prepare the Git checkpoint**
 
 Report every changed file and propose: `feat: establish portfolio design system`
 
