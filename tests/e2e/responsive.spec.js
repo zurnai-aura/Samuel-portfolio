@@ -1,0 +1,72 @@
+import { expect, test } from '@playwright/test';
+
+const pages = [
+  { path: '/', cta: '[data-contact-cta] a[href="/contact/"]' },
+  { path: '/work/', cta: 'a[href="/projects/lumiere/"]' },
+  { path: '/about/', cta: '[data-contact-cta] a[href="/contact/"]' },
+  { path: '/contact/', cta: 'a[href="mailto:samuelmarquezcastro14@gmail.com"]' }
+];
+
+for (const { path, cta } of pages) {
+  test(`${path} has a usable page structure without horizontal overflow`, async ({ page }) => {
+    await page.goto(path);
+
+    await expect(page.getByRole('main')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect(page.locator(cta).first()).toBeVisible();
+
+    const hasHorizontalOverflow = await page.evaluate(() => (
+      document.documentElement.scrollWidth > document.documentElement.clientWidth
+    ));
+    expect(hasHorizontalOverflow).toBe(false);
+  });
+}
+
+test('home exposes stable storytelling hooks', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.locator('[data-hero]')).toBeVisible();
+  await expect(page.locator('[data-featured-work]')).toBeVisible();
+  await expect(page.locator('[data-profile-intro]')).toBeVisible();
+  await expect(page.locator('[data-contact-cta]')).toBeVisible();
+});
+
+test('home hero reveals the positioning statement through a scroll chapter', async ({ page }) => {
+  await page.goto('/');
+
+  const hero = page.locator('[data-hero-sequence]');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Designer & Developer');
+  await expect(hero).toBeVisible();
+
+  const dimensions = await hero.evaluate((element) => ({
+    heroHeight: element.getBoundingClientRect().height,
+    viewportHeight: window.innerHeight
+  }));
+  expect(dimensions.heroHeight).toBeGreaterThan(dimensions.viewportHeight * 1.5);
+
+  await hero.evaluate((element) => {
+    window.scrollTo(0, element.offsetTop + element.offsetHeight - window.innerHeight);
+  });
+
+  await expect(page.locator('[data-hero-message]')).toBeVisible();
+  await expect(page.locator('[data-hero-message] a')).toHaveCount(2);
+});
+
+test('the core pages remain free of horizontal overflow at tablet width', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+
+  for (const { path } of pages) {
+    await page.goto(path);
+    const hasHorizontalOverflow = await page.evaluate(() => (
+      document.documentElement.scrollWidth > document.documentElement.clientWidth
+    ));
+    expect(hasHorizontalOverflow, `${path} overflows at tablet width`).toBe(false);
+  }
+});
+
+test('About does not expose a CV download before a real file is supplied', async ({ page }) => {
+  await page.goto('/about/');
+
+  await expect(page.locator('a[download]')).toHaveCount(0);
+});

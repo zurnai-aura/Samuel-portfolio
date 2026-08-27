@@ -638,7 +638,7 @@ Wait for explicit permission before committing or pushing.
 - Consumes: navigation, translator, project data and project-card renderer.
 - Produces stable section hooks used later by GSAP: `[data-hero]`, `[data-featured-work]`, `[data-profile-intro]`, `[data-contact-cta]`.
 
-- [ ] **Step 1: Write page-presence and overflow tests**
+- [x] **Step 1: Write page-presence and overflow tests**
 
 ```js
 import { expect, test } from '@playwright/test';
@@ -654,13 +654,13 @@ for (const path of ['/', '/work/', '/about/', '/contact/']) {
 
 Add assertions for a single visible `h1`, a reachable main landmark and the expected primary CTA on each page.
 
-- [ ] **Step 2: Verify failure**
+- [x] **Step 2: Verify failure**
 
 Run: `npm run test:e2e -- responsive.spec.js`
 
 Expected: FAIL for missing pages or required content.
 
-- [ ] **Step 3: Implement Home in the approved AIDA flow**
+- [x] **Step 3: Implement Home in the approved AIDA flow**
 
 - Attention: position, name and a fallback-first 3D stage.
 - Interest: featured work.
@@ -669,11 +669,11 @@ Expected: FAIL for missing pages or required content.
 
 Keep the hero heading within two to three lines at target widths and do not add stats, pill tags or decorative badges.
 
-- [ ] **Step 4: Implement Work, About and Contact**
+- [x] **Step 4: Implement Work, About and Contact**
 
 Use real known content only. About includes a reserved portrait figure and CV link that stays hidden until actual files are supplied. Contact uses an obfuscated visible email approach only if it remains keyboard- and copy-friendly; otherwise use a direct `mailto:` link.
 
-- [ ] **Step 5: Verify layout and semantics**
+- [x] **Step 5: Verify layout and semantics**
 
 Run: `npm run test:e2e -- responsive.spec.js`
 
@@ -683,11 +683,11 @@ Run: `npm run build`
 
 Expected: exit code 0.
 
-- [ ] **Step 6: Present the static pages for Samuel's visual checkpoint**
+- [x] **Step 6: Present the static pages for Samuel's visual checkpoint**
 
 Review desktop, tablet and mobile before introducing animation. Obtain approval for hierarchy and content order.
 
-- [ ] **Step 7: Prepare the Git checkpoint**
+- [x] **Step 7: Prepare the Git checkpoint**
 
 Propose: `feat: build core portfolio pages`
 

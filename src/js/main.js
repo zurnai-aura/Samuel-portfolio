@@ -6,6 +6,7 @@ import '../css/reset.css';
 import '../css/base.css';
 import '../css/layout.css';
 import '../css/components.css';
+import '../css/pages.css';
 import { projects } from '../data/projects.js';
 import { en } from '../i18n/en.js';
 import { nl } from '../i18n/nl.js';
@@ -31,6 +32,10 @@ function updatePage() {
 
 updatePage();
 initNavigation();
+
+if (document.querySelector('[data-hero-sequence]')) {
+  import('./hero-motion.js').then(({ initHeroMotion }) => initHeroMotion());
+}
 
 document.addEventListener('click', (event) => {
   const localeButton = event.target.closest('[data-locale]');
