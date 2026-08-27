@@ -42,6 +42,27 @@ test('the PHP project renders as a compact case study', async ({ page }) => {
   await expect(page.locator('[data-case-outcome]')).toBeVisible();
 });
 
+test('process cards align with every edge of the process grid', async ({ page }) => {
+  await page.goto('/projects/lumiere/');
+
+  const alignment = await page.locator('.case-process__grid').evaluate((grid) => {
+    const gridLeft = grid.getBoundingClientRect().left;
+    const cardLefts = [...grid.children].map((card) => card.getBoundingClientRect().left);
+
+    return {
+      paddingInlineStart: getComputedStyle(grid).paddingInlineStart,
+      firstCardOffset: Math.round(cardLefts[0] - gridLeft),
+      thirdCardOffset: Math.round(cardLefts[2] - gridLeft)
+    };
+  });
+
+  expect(alignment).toEqual({
+    paddingInlineStart: '0px',
+    firstCardOffset: 1,
+    thirdCardOffset: 1
+  });
+});
+
 test('the YouTube project has an intentional unpublished state', async ({ page }) => {
   await page.goto('/projects/youtube-shorts/');
 
