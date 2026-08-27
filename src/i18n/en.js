@@ -59,9 +59,36 @@ export const en = {
   },
   projects: {
     caseStudy: 'View case study',
+    backToWork: 'Back to work',
+    role: 'Role',
+    discipline: 'Discipline',
+    year: 'Year',
+    toConfirm: 'To confirm',
+    context: 'Context',
     process: 'Process',
     outcome: 'Outcome',
-    next: 'Next project'
+    next: 'Next project',
+    mediaPending: 'Approved project visuals will be added here.',
+    inProgress: 'Case study in progress'
+  },
+  caseStudies: {
+    lumiere: {
+      title: 'Lumière Cinema App', kicker: 'Cinema experience, rethought for mobile', role: 'UX/UI Product Designer', discipline: 'Research & Product Design', mediaAlt: 'Reserved space for the Lumière high-fidelity app screens',
+      summaryTitle: 'Making the cinema journey clearer.', summary: 'A product-design process that translated research and user needs into a clickable high-fidelity cinema app prototype. Lumière’s existing brand identity formed the visual foundation; the project focused on the digital experience.',
+      context: 'The concept explored how visitors could discover films, understand screenings and move through the booking journey with less friction.', brandNote: 'Branding note: Lumière’s identity already existed and was not redesigned as part of this project.', processIntro: 'Each stage made the next design decision more concrete.',
+      researchTitle: 'Research & personas', researchText: 'Research findings were organised into personas to keep different visitor needs visible throughout the project.', flowsTitle: 'User flows', flowsText: 'Core journeys were mapped before visual design, creating a clear structure for discovery and booking.', wireframesTitle: 'Low- to mid-fidelity', wireframesText: 'Wireframes tested hierarchy, navigation and screen relationships without premature visual detail.', prototypeTitle: 'High-fidelity prototype', prototypeText: 'The strongest direction became a polished, clickable Figma prototype for testing the complete experience.',
+      outcomeTitle: 'A connected product story, from insight to interaction.', outcomeText: 'The final prototype demonstrates not only the screens, but also the research, structure and iteration behind them. Approved exports and detailed findings will be added once available.'
+    },
+    burberry: {
+      title: 'Burberry Logo Redesign', kicker: 'Heritage translated into a contemporary mark', role: 'Brand Designer', discipline: 'Research & Visual Identity', mediaAlt: 'Reserved space for the final Burberry logo redesign',
+      summaryTitle: 'Respecting recognition while finding a new expression.', summary: 'An exploratory identity project developed through brand research, sketching, logo refinement and colour definition.', context: 'The challenge was to study an established luxury identity and propose a distinct redesign grounded in deliberate visual choices rather than decoration.', processIntro: 'The identity developed from broad exploration toward a controlled final system.',
+      researchTitle: 'Brand research', researchText: 'The project began by studying Burberry’s visual history, positioning and recognisable codes.', sketchTitle: 'Sketch exploration', sketchText: 'Multiple hand-drawn directions explored form and character before committing to one route.', refineTitle: 'Logo refinement', refineText: 'The selected idea was refined for balance, clarity and consistent reproduction.', colourTitle: 'Colour & application', colourText: 'A considered colour direction and final applications brought the identity together as a system.',
+      outcomeTitle: 'A complete redesign process, not only a final logo.', outcomeText: 'The outcome connects research, sketches, formal decisions and colour into one traceable visual story. Final source material will replace the reserved media slots when supplied.'
+    },
+    token: {
+      title: 'Token Platform', kicker: 'Secure full-stack interaction', role: 'Full-stack Developer', discipline: 'PHP & Database Development', summaryTitle: 'Accounts and token transfers built around security.', summary: 'A PHP application where users can sign in securely and transfer tokens to other registered users through a database-backed system.', processIntro: 'The work centred on connecting authentication, stored user data and reliable transactions.', authTitle: 'Secure authentication', authText: 'Login and account handling were designed to protect access to user-specific functionality.', transferTitle: 'Token transfers', transferText: 'The application connects users through validated transfers recorded in the database.', outcomeTitle: 'A functional foundation for secure user-to-user transactions.', outcomeText: 'A deeper technical breakdown and verified screenshots can be added once the project material is prepared for publication.'
+    },
+    youtube: { title: 'YouTube Shorts', summary: 'This editing project is still being selected and prepared. It will only become part of the public portfolio when the final work supports the overall story.' }
   },
   actions: {
     viewWork: 'View work',

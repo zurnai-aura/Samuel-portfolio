@@ -9,6 +9,11 @@ export const projects = [
     featured: true,
     published: true,
     order: 1,
+    caseStudy: {
+      role: { en: 'UX/UI Product Designer', nl: 'UX/UI-productdesigner' },
+      year: null,
+      next: 'burberry-redesign'
+    },
     href: '/projects/lumiere/',
     media: null,
     copy: {
@@ -36,6 +41,11 @@ export const projects = [
     featured: true,
     published: true,
     order: 2,
+    caseStudy: {
+      role: { en: 'Brand Designer', nl: 'Brand designer' },
+      year: null,
+      next: 'token-platform'
+    },
     href: '/projects/burberry-redesign/',
     media: null,
     copy: {
@@ -63,6 +73,11 @@ export const projects = [
     featured: false,
     published: true,
     order: 3,
+    caseStudy: {
+      role: { en: 'Full-stack Developer', nl: 'Full-stack developer' },
+      year: null,
+      next: 'lumiere'
+    },
     href: '/projects/token-platform/',
     media: null,
     copy: {
@@ -90,6 +105,7 @@ export const projects = [
     featured: false,
     published: false,
     order: 4,
+    caseStudy: null,
     href: '/projects/youtube-shorts/',
     media: null,
     copy: {
