@@ -7,12 +7,14 @@ import '../css/base.css';
 import '../css/layout.css';
 import '../css/components.css';
 import '../css/pages.css';
+import '../css/motion.css';
 import { projects } from '../data/projects.js';
 import { en } from '../i18n/en.js';
 import { nl } from '../i18n/nl.js';
 import { createTranslator } from './i18n.js';
 import { initNavigation } from './navigation.js';
 import { getFeaturedProjects, getPublishedProjects, renderProjectCards } from './project-renderer.js';
+import { getMotionPreference } from './motion-preferences.js';
 
 document.documentElement.classList.add('js');
 
@@ -32,6 +34,16 @@ function updatePage() {
 
 updatePage();
 initNavigation();
+
+const motionPreferences = getMotionPreference(globalThis.matchMedia?.bind(globalThis));
+document.documentElement.dataset.motion = motionPreferences.reduce ? 'reduced' : 'standard';
+
+if (!motionPreferences.reduce) {
+  import('./page-motion.js').then(({ initPageMotion }) => {
+    const cleanup = initPageMotion({ root: document, preferences: motionPreferences });
+    window.addEventListener('pagehide', cleanup, { once: true });
+  });
+}
 
 if (document.querySelector('[data-hero-sequence]')) {
   import('./hero-motion.js').then(({ initHeroMotion }) => initHeroMotion());

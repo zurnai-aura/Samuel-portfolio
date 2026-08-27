@@ -707,25 +707,25 @@ Wait for explicit permission before committing or pushing.
 - Consumes: localized project data.
 - Produces shared hooks: `[data-case-hero]`, `[data-case-summary]`, `[data-case-process]`, `[data-case-outcome]`, `[data-next-project]`.
 
-- [ ] **Step 1: Write failing case-study tests**
+- [x] **Step 1: Write failing case-study tests**
 
 Test Lumière and Burberry for one `h1`, role/discipline/year metadata, process content, valid next-project navigation and no broken images. Test that the PHP and YouTube routes render a compact case or an intentional unpublished state rather than a broken page.
 
-- [ ] **Step 2: Verify failure**
+- [x] **Step 2: Verify failure**
 
 Run: `npm run test:e2e -- case-studies.spec.js`
 
 Expected: FAIL because case pages are not implemented.
 
-- [ ] **Step 3: Implement the case-study structure**
+- [x] **Step 3: Implement the case-study structure**
 
 Use semantic sections and figures. Preserve the sequence: introduction, summary, context, research, process, design decisions, result, reflection, next project. Omit irrelevant sections per project rather than filling them with generic copy.
 
-- [ ] **Step 4: Add verified initial content**
+- [x] **Step 4: Add verified initial content**
 
 For Lumière, include clearly labeled reserved media slots until Samuel supplies approved exports; text must reflect the known research, personas, user flows, low-/mid-/high-fidelity work and clickable prototype. For Burberry, reflect research, sketches, logo decisions, color and final applications. Clearly state that Lumière's brand identity was pre-existing.
 
-- [ ] **Step 5: Verify case studies**
+- [x] **Step 5: Verify case studies**
 
 Run: `npm run test:e2e -- case-studies.spec.js`
 
@@ -735,7 +735,7 @@ Run: `npm run build`
 
 Expected: exit code 0.
 
-- [ ] **Step 6: Prepare the Git checkpoint**
+- [x] **Step 6: Prepare the Git checkpoint**
 
 Propose: `feat: add reusable portfolio case studies`
 
@@ -757,7 +757,7 @@ Wait for explicit permission before committing or pushing.
 - Produces: `getMotionPreference(matchMedia) -> { reduce: boolean, finePointer: boolean }`.
 - Produces: `initPageMotion({ root, gsap, ScrollTrigger, preferences }) -> cleanup()`.
 
-- [ ] **Step 1: Write failing preference tests**
+- [x] **Step 1: Write failing preference tests**
 
 ```js
 import { expect, it } from 'vitest';
@@ -769,30 +769,30 @@ it('reports reduced motion and disables pointer enhancements', () => {
 });
 ```
 
-- [ ] **Step 2: Verify failure**
+- [x] **Step 2: Verify failure**
 
 Run: `npm run test:unit -- motion-preferences.test.js`
 
 Expected: FAIL because the module does not exist.
 
-- [ ] **Step 3: Implement motion preferences and GSAP lifecycle**
+- [x] **Step 3: Implement motion preferences and GSAP lifecycle**
 
 Register ScrollTrigger once. Use `gsap.context()` per page and return a cleanup function that reverts context and kills only triggers created by this module. Do not globally kill unrelated animations.
 
-- [ ] **Step 4: Add approved motion patterns**
+- [x] **Step 4: Add approved motion patterns**
 
 - Hero copy reveal without blocking initial reading.
 - Project image scale from approximately `0.96` to `1`.
-- One pinned featured-project chapter on desktop only.
+- Keep the featured-project heading in normal document flow so it never overlaps later content.
 - Lightweight parallax for eligible media.
 - Underline/arrow hover responses using CSS for simple interactions.
 - Case pages use opacity/position reveals only; no aggressive pinning.
 
-- [ ] **Step 5: Add reduced-motion E2E coverage**
+- [x] **Step 5: Add reduced-motion E2E coverage**
 
 Use `page.emulateMedia({ reducedMotion: 'reduce' })`; assert the page has no active pinned spacer and content is visible immediately.
 
-- [ ] **Step 6: Verify motion behavior**
+- [x] **Step 6: Verify motion behavior**
 
 Run: `npm run test:unit -- motion-preferences.test.js`
 
@@ -802,7 +802,7 @@ Run: `npm run test:e2e -- accessibility.spec.js`
 
 Expected: PASS in normal and reduced-motion contexts.
 
-- [ ] **Step 7: Prepare the Git checkpoint**
+- [x] **Step 7: Prepare the Git checkpoint**
 
 Propose: `feat: add accessible portfolio motion system`
 

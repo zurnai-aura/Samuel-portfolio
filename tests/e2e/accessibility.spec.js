@@ -99,3 +99,13 @@ test('the hero heading stays within three lines without horizontal overflow', as
   expect(layout.lineCount).toBeLessThanOrEqual(3);
   expect(layout.hasHorizontalOverflow).toBe(false);
 });
+
+test('reduced motion keeps content visible without pinned scroll chapters', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
+  await expect(page.locator('[data-featured-work]')).toBeVisible();
+  await expect(page.locator('[data-profile-intro]')).toBeVisible();
+  await expect(page.locator('.pin-spacer')).toHaveCount(0);
+});

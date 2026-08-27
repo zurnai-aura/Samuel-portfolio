@@ -1,0 +1,27 @@
+html[data-motion='enhanced'] .project-card__action,
+html[data-motion='enhanced'] .text-link,
+html[data-motion='enhanced'] .next-project > span:last-child {
+  transition: color 180ms ease, translate 300ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+html[data-motion='enhanced'] .project-card__link:hover .project-card__action,
+html[data-motion='enhanced'] .project-card__link:focus-visible .project-card__action,
+html[data-motion='enhanced'] .text-link:hover,
+html[data-motion='enhanced'] .text-link:focus-visible {
+  translate: 0.3rem 0;
+}
+
+html[data-motion='enhanced'] .next-project:hover > span:last-child,
+html[data-motion='enhanced'] .next-project:focus-visible > span:last-child {
+  translate: 0.35rem -0.35rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card__media,
+  .project-card__action,
+  .text-link,
+  .next-project strong,
+  .next-project > span:last-child {
+    transition-duration: 0.01ms;
+  }
+}

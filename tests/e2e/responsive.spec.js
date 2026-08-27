@@ -32,6 +32,14 @@ test('home exposes stable storytelling hooks', async ({ page }) => {
   await expect(page.locator('[data-contact-cta]')).toBeVisible();
 });
 
+test('the Selected Work heading stays in normal document flow', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'enhanced');
+
+  await expect(page.locator('[data-featured-work] .pin-spacer')).toHaveCount(0);
+  await expect(page.locator('[data-featured-work] .section-heading')).toHaveCSS('position', 'static');
+});
+
 test('home hero reveals the positioning statement through a scroll chapter', async ({ page }) => {
   await page.goto('/');
 
