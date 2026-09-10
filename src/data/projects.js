@@ -47,18 +47,22 @@ export const projects = [
       next: 'token-platform'
     },
     href: '/projects/burberry-redesign/',
-    media: null,
+    media: {
+      src: '/images/projects/burberry/trenchcoat-cutout.png',
+      width: 1086,
+      height: 1448
+    },
     copy: {
       en: {
         title: 'Burberry Logo Redesign',
         summary: 'An exploratory identity redesign shaped through research, sketching, logo development and colour definition.',
-        alt: 'Visual placeholder for the Burberry logo redesign project',
+        alt: 'Burberry redesign wordmark with a shield and spear monogram',
         action: 'View case study'
       },
       nl: {
         title: 'Burberry Logo Redesign',
         summary: 'Een verkennend identity redesign opgebouwd uit research, schetsen, logo-ontwikkeling en kleurdefinitie.',
-        alt: 'Visuele placeholder voor het Burberry-logo-redesignproject',
+        alt: 'Burberry-woordmerk met een monogram van een schild en lans',
         action: 'Bekijk case study'
       }
     }

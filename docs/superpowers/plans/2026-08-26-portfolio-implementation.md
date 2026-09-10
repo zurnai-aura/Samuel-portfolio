@@ -822,32 +822,32 @@ Wait for explicit permission before committing or pushing.
 - Modify: `tests/e2e/accessibility.spec.js`
 
 **Interfaces:**
-- Produces: `createOrganicStar({ canvas, THREE }) -> { mesh, scene, camera, renderer, resize(), render(), dispose() }`.
+- Produces: `createOrganicStar({ canvas, mobile }) -> { mesh, scene, camera, renderer, resize(), render(), dispose() }`.
 - Produces: `initStarController({ container, preferences }) -> Promise<cleanup>`.
 
-- [ ] **Step 1: Add fallback-first E2E tests**
+- [x] **Step 1: Add fallback-first E2E tests**
 
 Assert that the hero contains a meaningful fallback image before enhancement. Add a test that blocks the Three.js module request and confirms the hero and navigation remain usable.
 
-- [ ] **Step 2: Verify failure**
+- [x] **Step 2: Verify failure**
 
 Run: `npm run test:e2e -- accessibility.spec.js`
 
 Expected: FAIL because the fallback and controller are absent.
 
-- [ ] **Step 3: Create the organic geometry**
+- [x] **Step 3: Create the organic geometry**
 
 Build a rounded star-like mesh procedurally from a radial profile, smooth its normals and deform vertices with a restrained sinusoidal S-curve. Use a matte material and at most two lights. Keep renderer pixel ratio capped at `Math.min(devicePixelRatio, 1.5)`.
 
-- [ ] **Step 4: Implement progressive loading and lifecycle**
+- [x] **Step 4: Implement progressive loading and lifecycle**
 
 Only dynamically import Three.js when all conditions pass: the hero is near the viewport, reduced motion is off, WebGL is available and device memory is not known to be severely constrained. Dispose geometry, material, renderer and observers during cleanup.
 
-- [ ] **Step 5: Connect restrained interaction**
+- [x] **Step 5: Connect restrained interaction**
 
 Scroll controls slow rotation and deformation. Fine-pointer cursor input may add a small eased tilt. Mobile uses scroll-only movement with lower segment counts. No interaction may capture scrolling or pointer clicks.
 
-- [ ] **Step 6: Verify failure tolerance and performance**
+- [x] **Step 6: Verify failure tolerance and performance**
 
 Run: `npm run test:e2e -- accessibility.spec.js`
 

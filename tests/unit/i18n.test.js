@@ -43,6 +43,31 @@ describe('translator', () => {
     expect(translator.translate('nav.work')).toBe('Werk');
   });
 
+  it('translates image alternative text', () => {
+    const image = {
+      dataset: { i18nAlt: 'project.alt' },
+      setAttribute: (name, value) => {
+        image[name] = value;
+      }
+    };
+    const root = {
+      documentElement: { setAttribute: () => {} },
+      querySelectorAll: (selector) => selector === '[data-i18n-alt]' ? [image] : []
+    };
+    const translator = createTranslator({
+      locales: {
+        en: { project: { alt: 'English description' } },
+        nl: { project: { alt: 'Nederlandse beschrijving' } }
+      },
+      defaultLocale: 'en'
+    });
+
+    translator.setLocale('nl');
+    translator.apply(root);
+
+    expect(image.alt).toBe('Nederlandse beschrijving');
+  });
+
   it('keeps the English and Dutch locale structures aligned', () => {
     expect(collectKeys(nl).sort()).toEqual(collectKeys(en).sort());
   });

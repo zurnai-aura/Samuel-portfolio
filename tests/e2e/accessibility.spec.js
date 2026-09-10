@@ -108,4 +108,33 @@ test('reduced motion keeps content visible without pinned scroll chapters', asyn
   await expect(page.locator('[data-featured-work]')).toBeVisible();
   await expect(page.locator('[data-profile-intro]')).toBeVisible();
   await expect(page.locator('.pin-spacer')).toHaveCount(0);
+  await expect(page.locator('[data-star-fallback]')).toBeVisible();
+  await expect(page.locator('[data-star-stage] canvas')).toHaveCount(0);
+});
+
+test('the hero provides a stable organic fallback before 3D enhancement', async ({ page }) => {
+  await page.goto('/');
+
+  const fallback = page.locator('[data-star-fallback]');
+  await expect(fallback).toBeVisible();
+  await expect(fallback).toHaveAttribute('src', '/images/organic-star-fallback.webp');
+  await expect(fallback).toHaveAttribute('width', '960');
+  await expect(fallback).toHaveAttribute('height', '960');
+
+  const isLoaded = await fallback.evaluate((image) => image.complete && image.naturalWidth > 0);
+  expect(isLoaded).toBe(true);
+});
+
+test('the portfolio remains usable when 3D enhancement is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'deviceMemory', { configurable: true, value: 2 });
+  });
+  await page.goto('/');
+
+  await expect(page.locator('[data-star-fallback]')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const menuToggle = page.locator('[data-menu-toggle]');
+  if (await menuToggle.isVisible()) await menuToggle.click();
+  await expect(page.getByRole('navigation')).toBeVisible();
+  await expect(page.locator('[data-star-stage] canvas')).toHaveCount(0);
 });

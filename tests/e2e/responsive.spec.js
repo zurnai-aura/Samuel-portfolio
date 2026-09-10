@@ -61,6 +61,28 @@ test('home hero reveals the positioning statement through a scroll chapter', asy
   await expect(page.locator('[data-hero-message] a')).toHaveCount(2);
 });
 
+test('the hero sculpture is fully contained before scrolling', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo(0, 0));
+
+  const bounds = await page.locator('[data-hero-object]').evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    return {
+      top: rect.top,
+      right: rect.right,
+      bottom: rect.bottom,
+      left: rect.left,
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight
+    };
+  });
+
+  expect(bounds.top).toBeGreaterThanOrEqual(0);
+  expect(bounds.left).toBeGreaterThanOrEqual(0);
+  expect(bounds.right).toBeLessThanOrEqual(bounds.viewportWidth);
+  expect(bounds.bottom).toBeLessThanOrEqual(bounds.viewportHeight);
+});
+
 test('the core pages remain free of horizontal overflow at tablet width', async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
 

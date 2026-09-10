@@ -48,6 +48,10 @@ export function createTranslator({
         element.setAttribute('aria-label', translator.translate(element.dataset.i18nAriaLabel));
       });
 
+      root.querySelectorAll?.('[data-i18n-alt]').forEach((element) => {
+        element.setAttribute('alt', translator.translate(element.dataset.i18nAlt));
+      });
+
       root.querySelectorAll?.('[data-i18n-open-label]').forEach((element) => {
         element.dataset.openLabel = translator.translate(element.dataset.i18nOpenLabel);
       });

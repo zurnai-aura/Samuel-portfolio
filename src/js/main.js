@@ -49,6 +49,17 @@ if (document.querySelector('[data-hero-sequence]')) {
   import('./hero-motion.js').then(({ initHeroMotion }) => initHeroMotion());
 }
 
+const starStage = document.querySelector('[data-star-stage]');
+if (starStage) {
+  import('./three/star-controller.js')
+    .then(({ initStarController }) => initStarController({
+      container: starStage,
+      preferences: motionPreferences
+    }))
+    .then((cleanup) => window.addEventListener('pagehide', cleanup, { once: true }))
+    .catch(() => starStage.removeAttribute('data-star-ready'));
+}
+
 document.addEventListener('click', (event) => {
   const localeButton = event.target.closest('[data-locale]');
   if (!localeButton) return;

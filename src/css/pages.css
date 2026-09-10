@@ -99,15 +99,33 @@
   place-items: center;
 }
 
-.organic-mark {
-  width: clamp(18rem, 42vw, 35rem);
+.organic-star {
+  position: relative;
+  width: clamp(18rem, min(42vw, 68svh), 35rem);
   aspect-ratio: 1;
-  border: clamp(0.75rem, 1.5vw, 1.35rem) solid var(--color-ink);
-  border-radius: 62% 38% 66% 34% / 42% 61% 39% 58%;
-  background: var(--color-accent);
-  transform: rotate(-14deg);
-  box-shadow: 1.25rem 1.25rem 0 var(--color-surface);
   will-change: transform;
+}
+
+.organic-star__fallback,
+.organic-star canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.organic-star__fallback {
+  object-fit: contain;
+  transition: opacity 400ms ease;
+}
+
+.organic-star canvas {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.organic-star[data-star-ready] .organic-star__fallback {
+  opacity: 0;
 }
 
 .profile-intro {
@@ -291,6 +309,7 @@
 }
 
 .case-study {
+  padding-top: 0;
   overflow-x: clip;
 }
 
@@ -382,6 +401,144 @@
   background: var(--color-canvas);
   color: var(--color-muted);
   font-size: var(--step--1);
+}
+
+.case-media--real {
+  min-height: 0;
+  padding: 0;
+}
+
+.case-media--real::before {
+  content: none;
+}
+
+.case-media--real picture,
+.case-media--real img,
+.burberry-sketch picture,
+.burberry-sketch img,
+.burberry-application picture,
+.burberry-application img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.case-media--burberry-identity {
+  aspect-ratio: 4 / 3;
+  background: #f6f1e8;
+}
+
+.case-media--burberry-identity img {
+  object-fit: cover;
+}
+
+.case-media--burberry-identity .burberry-wordmark {
+  position: absolute;
+  z-index: 2;
+  top: 51%;
+  right: 18%;
+  left: 18%;
+  width: auto;
+  padding: 0.08em 0 0.14em;
+  background: #f6f1e8;
+  color: var(--color-ink);
+  font-family: 'Bodoni 72', Didot, 'Times New Roman', serif;
+  font-size: clamp(3.25rem, 8vw, 8rem);
+  font-weight: 400;
+  line-height: 0.9;
+  text-align: center;
+  letter-spacing: 0.025em;
+}
+
+.burberry-sketch {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: var(--space-5);
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+}
+
+.burberry-sketch__copy {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.burberry-sketch__copy h2 {
+  max-inline-size: 16ch;
+}
+
+.burberry-sketch__copy > p:last-child {
+  max-inline-size: 42ch;
+  color: var(--color-muted);
+  font-size: var(--step-1);
+}
+
+.case-eyebrow {
+  color: var(--color-accent-strong);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.burberry-sketch figure,
+.burberry-application {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+}
+
+.burberry-sketch figure {
+  background: var(--color-surface);
+}
+
+.burberry-application {
+  background: color-mix(in srgb, var(--color-surface) 72%, var(--color-canvas));
+}
+
+.burberry-sketch figure {
+  aspect-ratio: 978 / 686;
+}
+
+.burberry-sketch img {
+  object-fit: cover;
+}
+
+.burberry-sketch figcaption,
+.burberry-application figcaption {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  left: var(--space-2);
+  width: fit-content;
+  max-width: calc(100% - (2 * var(--space-2)));
+  padding: 0.45rem 0.65rem;
+  background: var(--color-canvas);
+  color: var(--color-muted);
+  font-size: var(--step--1);
+}
+
+.burberry-applications {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.burberry-applications__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.burberry-application--feature {
+  grid-row: auto;
+}
+
+.burberry-application img {
+  aspect-ratio: 3 / 4;
+  padding: clamp(1rem, 2.4vw, 2.75rem);
+  object-fit: contain;
+  transition: scale 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.burberry-application:hover img {
+  scale: 1.018;
 }
 
 .case-summary {
@@ -560,7 +717,8 @@
   .about-details,
   .case-summary,
   .case-chapter--split,
-  .case-chapter__intro {
+  .case-chapter__intro,
+  .burberry-sketch {
     grid-template-columns: 1fr;
   }
 
@@ -595,6 +753,17 @@
     min-height: 17rem;
   }
 
+  .burberry-applications__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .burberry-application,
+  .burberry-application--feature {
+    grid-row: auto;
+    aspect-ratio: 3 / 4;
+  }
+
   .case-outcome {
     padding: var(--space-4);
   }
@@ -621,9 +790,8 @@
     font-size: var(--step-1);
   }
 
-  .organic-mark {
+  .organic-star {
     width: min(76vw, 20rem);
-    box-shadow: 0.75rem 0.75rem 0 var(--color-surface);
   }
 
   .profile-intro {

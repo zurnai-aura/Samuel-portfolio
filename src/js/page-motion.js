@@ -30,7 +30,7 @@ export function initPageMotion({
 
   const context = gsap.context(() => {
     const revealTargets = gsap.utils.toArray(
-      '[data-profile-intro], [data-contact-cta], .case-summary, .case-chapter, .case-process, .case-outcome, .next-project',
+      '[data-profile-intro], [data-contact-cta], .case-summary, .case-chapter, .case-process, .burberry-sketch, .burberry-applications, .case-outcome, .next-project',
       root
     );
 
@@ -81,6 +81,22 @@ export function initPageMotion({
         }
       ));
     });
+
+    const burberryApplications = gsap.utils.toArray('.burberry-application', root);
+    if (burberryApplications.length) {
+      track(gsap.from(burberryApplications, {
+        y: 28,
+        opacity: 0.55,
+        stagger: 0.1,
+        duration: 0.7,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.burberry-applications__grid',
+          start: 'top 84%',
+          once: true
+        }
+      }));
+    }
 
   }, root);
 
