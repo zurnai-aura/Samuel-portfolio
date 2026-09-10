@@ -30,7 +30,7 @@ export function initPageMotion({
 
   const context = gsap.context(() => {
     const revealTargets = gsap.utils.toArray(
-      '[data-profile-intro], [data-contact-cta], .case-summary, .case-chapter, .case-process, .burberry-sketch, .burberry-applications, .case-outcome, .next-project',
+      '[data-profile-intro], [data-about-story], [data-about-details], [data-about-skills], [data-contact-cta], .case-summary, .case-chapter, .case-process, .burberry-sketch, .burberry-applications, .case-outcome, .next-project',
       root
     );
 

@@ -204,11 +204,16 @@
   margin-top: var(--space-5);
 }
 
+.about-page {
+  padding-top: 0;
+}
+
 .about-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
   align-items: center;
   gap: var(--space-5);
+  padding-block: clamp(4rem, 7vw, 6rem);
 }
 
 .about-hero__copy {
@@ -222,9 +227,12 @@
 }
 
 .portrait-placeholder {
+  position: relative;
   display: grid;
   aspect-ratio: 4 / 5;
+  width: min(100%, 26rem);
   margin: 0;
+  justify-self: end;
   place-items: center;
   overflow: hidden;
   background: var(--color-surface);
@@ -237,6 +245,38 @@
   font-style: italic;
   line-height: 1;
   rotate: -10deg;
+}
+
+.portrait-placeholder figcaption {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  padding: 0.45rem 0.65rem;
+  background: var(--color-canvas);
+  color: var(--color-muted);
+  font-size: var(--step--1);
+}
+
+.about-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+  gap: var(--space-5);
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+}
+
+.about-story__lead {
+  max-inline-size: 18ch;
+  font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.about-story__body {
+  display: grid;
+  align-content: end;
+  gap: var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--step-1);
 }
 
 .about-details {
@@ -265,6 +305,63 @@
 
 .about-details p {
   color: var(--color-muted);
+}
+
+.about-capabilities {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: var(--space-5);
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+}
+
+.about-capabilities__heading {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.about-capabilities__heading p,
+.about-cv-note p {
+  color: var(--color-muted);
+}
+
+.about-capabilities ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-column: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+}
+
+.about-capabilities li {
+  padding-block: var(--space-3);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+  font-size: var(--step-2);
+}
+
+.about-capabilities li:nth-child(odd) {
+  border-right: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+}
+
+.about-capabilities li:nth-child(even) {
+  padding-left: var(--space-3);
+}
+
+.about-cv-note {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+}
+
+.about-cv-note span {
+  flex: none;
+  color: var(--color-accent-strong);
+  font-weight: 650;
 }
 
 .contact-page {
@@ -714,7 +811,9 @@
 @media (max-width: 47.99rem) {
   .profile-intro,
   .about-hero,
+  .about-story,
   .about-details,
+  .about-capabilities,
   .case-summary,
   .case-chapter--split,
   .case-chapter__intro,
@@ -805,6 +904,16 @@
   .about-details__grid > div {
     grid-template-columns: 1fr;
     gap: var(--space-2);
+  }
+
+  .about-capabilities ul,
+  .about-cv-note {
+    grid-column: auto;
+  }
+
+  .about-cv-note {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 

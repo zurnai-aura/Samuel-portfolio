@@ -100,3 +100,25 @@ test('About does not expose a CV download before a real file is supplied', async
 
   await expect(page.locator('a[download]')).toHaveCount(0);
 });
+
+test('About presents Samuel as a multidisciplinary designer and developer', async ({ page }) => {
+  await page.goto('/about/');
+
+  await expect(page.locator('[data-about-story]')).toBeVisible();
+  await expect(page.locator('[data-about-skills] li')).toHaveCount(6);
+  await expect(page.locator('[data-cv-status]')).toHaveText('CV coming soon');
+  await expect(page.locator('[data-portrait-placeholder]')).toHaveAttribute('aria-label', /temporary portrait/i);
+});
+
+test('the complete About introduction fits in the initial desktop viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/about/');
+
+  const bounds = await page.locator('[data-profile-intro]').evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    return { top: rect.top, bottom: rect.bottom, viewportHeight: window.innerHeight };
+  });
+
+  expect(bounds.top).toBeGreaterThanOrEqual(0);
+  expect(bounds.bottom).toBeLessThanOrEqual(bounds.viewportHeight);
+});
