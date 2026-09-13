@@ -122,3 +122,14 @@ test('the complete About introduction fits in the initial desktop viewport', asy
   expect(bounds.top).toBeGreaterThanOrEqual(0);
   expect(bounds.bottom).toBeLessThanOrEqual(bounds.viewportHeight);
 });
+
+test('Contact offers a direct email route without publishing unfinished social links', async ({ page }) => {
+  await page.goto('/contact/');
+
+  await expect(page.locator('[data-availability]')).toBeVisible();
+  await expect(page.locator('[data-contact-options]')).toBeVisible();
+  await expect(page.locator('[data-social-status]')).toHaveCount(3);
+  await expect(page.locator('[data-social-status] a')).toHaveCount(0);
+  await expect(page.locator('[data-form-status]')).toHaveText('Contact form planned');
+  await expect(page.locator('a[href="mailto:samuelmarquezcastro14@gmail.com"]')).toBeVisible();
+});

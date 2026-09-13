@@ -66,7 +66,17 @@ export const en = {
     email: 'Send an email',
     heroTitle: 'Let’s make something meaningful.',
     intro: 'For a project, internship, role or creative conversation, email is the best way to reach me.',
-    emailLabel: 'Email me at'
+    emailLabel: 'Email me at',
+    availabilityTitle: 'Open to the right conversation.',
+    availabilityText: 'I’m interested in internships, junior opportunities and collaborations where design thinking and digital craft come together.',
+    location: 'Based in Belgium',
+    optionsTitle: 'Elsewhere, soon.',
+    optionsIntro: 'These channels will become available when the final profiles and project links are ready.',
+    linkPending: 'Link pending',
+    profilePending: 'Profile pending',
+    projectPending: 'Project decision pending',
+    formIntro: 'Email stays the fastest and most reliable way to get in touch.',
+    formStatus: 'Contact form planned'
   },
   projects: {
     caseStudy: 'View case study',

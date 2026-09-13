@@ -66,7 +66,17 @@ export const nl = {
     email: 'Stuur een e-mail',
     heroTitle: 'Laten we iets betekenisvols maken.',
     intro: 'Voor een project, stage, functie of creatief gesprek bereik je me het best via e-mail.',
-    emailLabel: 'Mail me via'
+    emailLabel: 'Mail me via',
+    availabilityTitle: 'Open voor het juiste gesprek.',
+    availabilityText: 'Ik heb interesse in stages, juniorfuncties en samenwerkingen waarin design thinking en digitaal vakmanschap samenkomen.',
+    location: 'Gevestigd in België',
+    optionsTitle: 'Binnenkort ook elders.',
+    optionsIntro: 'Deze kanalen worden beschikbaar zodra de definitieve profielen en projectlinks klaarstaan.',
+    linkPending: 'Link volgt later',
+    profilePending: 'Profiel volgt later',
+    projectPending: 'Projectbeslissing volgt later',
+    formIntro: 'E-mail blijft voorlopig de snelste en betrouwbaarste manier om contact op te nemen.',
+    formStatus: 'Contactformulier gepland'
   },
   projects: {
     caseStudy: 'Bekijk case study',
