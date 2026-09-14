@@ -44,6 +44,8 @@ export async function initStarController({ container, preferences }) {
   let pointerY = 0;
   let currentX = 0;
   let currentY = 0;
+  let isVisible = true;
+  let visibilityObserver;
 
   const resize = () => {
     const bounds = container.getBoundingClientRect();
@@ -60,11 +62,15 @@ export async function initStarController({ container, preferences }) {
     pointerY = (event.clientY / view.innerHeight - 0.5) * 0.12;
   };
   const tick = () => {
+    if (!isVisible || documentRoot.hidden) {
+      frame = 0;
+      return;
+    }
     currentX += (pointerX - currentX) * 0.045;
     currentY += (pointerY - currentY) * 0.045;
-    star.mesh.rotation.y = -0.28 + scrollProgress * 0.8 + currentX;
-    star.mesh.rotation.x = -0.18 + scrollProgress * 0.18 - currentY;
-    star.mesh.rotation.z = -0.12 + scrollProgress * 0.28;
+    star.mesh.rotation.y = -0.34 + scrollProgress * 0.62 + currentX;
+    star.mesh.rotation.x = -0.14 + scrollProgress * 0.14 - currentY;
+    star.mesh.rotation.z = -0.08 + scrollProgress * 0.2;
     star.mesh.scale.set(
       1 + scrollProgress * 0.035,
       1 - scrollProgress * 0.025,
@@ -73,6 +79,17 @@ export async function initStarController({ container, preferences }) {
     star.render();
     frame = view.requestAnimationFrame(tick);
   };
+  const resume = () => {
+    if (!frame && isVisible && !documentRoot.hidden) frame = view.requestAnimationFrame(tick);
+  };
+
+  if (typeof IntersectionObserver === 'function') {
+    visibilityObserver = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible) resume();
+    }, { rootMargin: '10% 0px' });
+    visibilityObserver.observe(container);
+  }
 
   resize();
   updateScroll();
@@ -80,6 +97,7 @@ export async function initStarController({ container, preferences }) {
   container.setAttribute('data-star-ready', '');
   view.addEventListener('resize', resize, { passive: true });
   view.addEventListener('scroll', updateScroll, { passive: true });
+  documentRoot.addEventListener('visibilitychange', resume);
   if (preferences.finePointer) view.addEventListener('pointermove', updatePointer, { passive: true });
   frame = view.requestAnimationFrame(tick);
 
@@ -88,7 +106,9 @@ export async function initStarController({ container, preferences }) {
     view.cancelAnimationFrame(frame);
     view.removeEventListener('resize', resize);
     view.removeEventListener('scroll', updateScroll);
+    documentRoot.removeEventListener('visibilitychange', resume);
     view.removeEventListener('pointermove', updatePointer);
+    visibilityObserver?.disconnect();
     star.dispose();
     canvas.remove();
     container.removeAttribute('data-star-ready');
